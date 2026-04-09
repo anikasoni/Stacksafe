@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>StackSafe UI</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      padding: 20px;
+    }
+    textarea {
+      width: 100%;
+      height: 250px;
+      background: #1e293b;
+      color: white;
+      border: none;
+      padding: 10px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: #22c55e;
+      border: none;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    pre {
+      background: #1e293b;
+      padding: 10px;
+      margin-top: 20px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🚀 StackSafe — Tolerance Risk Analyzer</h1>
+
+<p>Paste your assembly JSON:</p>
+
+<textarea id="input">
+{
+  "assembly": {
+    "assembly_name": "BracketClipHousing_v1",
+    "spec_limit_mm": 0.10,
+    "parts": [
+      {"id": "P1", "name": "Bracket", "nominal_mm": 10.0, "tolerance_mm": 0.18},
+      {"id": "P2", "name": "Clip", "nominal_mm": 8.0, "tolerance_mm": 0.15},
+      {"id": "P3", "name": "Housing", "nominal_mm": 12.0, "tolerance_mm": 0.20}
+    ],
+    "joints": [
+      {"id": "J1", "from": "P1", "to": "P2", "spec_limit_mm": 0.10},
+      {"id": "J2", "from": "P2", "to": "P3", "spec_limit_mm": 0.10},
+      {"id": "J3", "from": "P1", "to": "P3", "spec_limit_mm": 0.10}
+    ]
+  }
+}
+</textarea>
+
+<br>
+
+<button onclick="analyze()">Analyze Risk</button>
+<button onclick="sensitivity()">Sensitivity</button>
+
+<pre id="output"></pre>
+
+<script>
+async function analyze() {
+  const input = JSON.parse(document.getElementById("input").value);
+
+  const res = await fetch("http://127.0.0.1:8000/analyze", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(input)
+  });
+
+  const data = await res.json();
+  document.getElementById("output").innerText = JSON.stringify(data, null, 2);
+}
+
+async function sensitivity() {
+  const input = JSON.parse(document.getElementById("input").value);
+
+  const res = await fetch("http://127.0.0.1:8000/sensitivity", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(input)
+  });
+
+  const data = await res.json();
+  document.getElementById("output").innerText = JSON.stringify(data, null, 2);
+}
+</script>
+
+</body>
+</html>

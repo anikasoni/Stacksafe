@@ -1,0 +1,21 @@
+{
+  "assembly_name": "ConnectorFrameMount_v1",
+  "spec_limit_mm": 0.12,
+  "parts": [
+    {"id": "P1", "name": "Bracket", "nominal_mm": 10.0, "tolerance_mm": 0.14},
+    {"id": "P2", "name": "Clip", "nominal_mm": 8.0, "tolerance_mm": 0.11},
+    {"id": "P3", "name": "Housing", "nominal_mm": 12.0, "tolerance_mm": 0.16},
+    {"id": "P4", "name": "Connector", "nominal_mm": 9.0, "tolerance_mm": 0.10},
+    {"id": "P5", "name": "Frame", "nominal_mm": 15.0, "tolerance_mm": 0.13},
+    {"id": "P6", "name": "Mount", "nominal_mm": 7.0, "tolerance_mm": 0.09}
+  ],
+  "joints": [
+    {"id": "J1", "from": "P1", "to": "P2", "spec_limit_mm": 0.12},
+    {"id": "J2", "from": "P2", "to": "P3", "spec_limit_mm": 0.12},
+    {"id": "J3", "from": "P3", "to": "P4", "spec_limit_mm": 0.12},
+    {"id": "J4", "from": "P4", "to": "P5", "spec_limit_mm": 0.12},
+    {"id": "J5", "from": "P5", "to": "P6", "spec_limit_mm": 0.12},
+    {"id": "J6", "from": "P1", "to": "P3", "spec_limit_mm": 0.12},
+    {"id": "J7", "from": "P2", "to": "P5", "spec_limit_mm": 0.12}
+  ]
+}

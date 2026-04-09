@@ -6,7 +6,7 @@ RANDOM_SEED = 42
 DEFAULT_SPEC_LIMIT = 0.20  # mm — assembly spec (override per joint in data)
 
 # Sensitivity perturbation step
-DELTA_SIGMA_FRAC = 0.10  # 10% reduction in σ per perturbation step
+DELTA_SIGMA_FRAC = 0.30  # 10% reduction in σ per perturbation step
 
 # GNN
 GNN_HIDDEN_DIM = 64
