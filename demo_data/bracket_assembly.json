@@ -1,0 +1,14 @@
+{
+  "assembly_name": "BracketClipHousing_v1",
+  "spec_limit_mm": 0.10,
+  "parts": [
+    {"id": "P1", "name": "Bracket",  "nominal_mm": 10.0, "tolerance_mm": 0.18},
+    {"id": "P2", "name": "Clip",     "nominal_mm": 8.0,  "tolerance_mm": 0.15},
+    {"id": "P3", "name": "Housing",  "nominal_mm": 12.0, "tolerance_mm": 0.20}
+  ],
+  "joints": [
+    {"id": "J1", "from": "P1", "to": "P2", "spec_limit_mm": 0.10},
+    {"id": "J2", "from": "P2", "to": "P3", "spec_limit_mm": 0.10},
+    {"id": "J3", "from": "P1", "to": "P3", "spec_limit_mm": 0.10}
+  ]
+}
